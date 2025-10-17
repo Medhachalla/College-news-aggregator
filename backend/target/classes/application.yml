@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/cbitnews}
+
+app:
+  whitelist: [www.cbit.ac.in]          # add official sites you want to scrape
+  scraper:
+    interval-ms: 600000  # 10 minutes

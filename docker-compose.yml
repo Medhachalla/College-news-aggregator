@@ -1,0 +1,31 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: cbit_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: cbit_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/cbitnews
+    depends_on:
+      - mongodb
+
+  # optional frontend service if you want to build and serve the frontend via docker
+  frontend:
+    build: ./frontend
+    container_name: cbit_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
