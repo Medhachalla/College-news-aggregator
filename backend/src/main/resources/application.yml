@@ -7,6 +7,7 @@ spring:
       uri: ${MONGODB_URI:mongodb://localhost:27017/cbitnews}
 
 app:
-  whitelist: [www.cbit.ac.in]          # add official sites you want to scrape
+  whitelist: [https://www.cbit.ac.in, https://www.cbit.ac.in/news, https://www.cbit.ac.in/events]          # add official sites you want to scrape
   scraper:
-    interval-ms: 600000  # 10 minutes
+    interval-ms: 300000  # 5 minutes for testing
+  seed: ${APP_SEED:false}

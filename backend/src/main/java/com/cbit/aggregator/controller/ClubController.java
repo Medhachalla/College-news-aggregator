@@ -24,7 +24,34 @@ public class ClubController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Club>> list(){ return ResponseEntity.ok(clubService.list()); }
+    public ResponseEntity<List<Club>> list(
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String search
+    ){ 
+        List<Club> clubs = clubService.list();
+        
+        // Filter by category if provided
+        if (category != null && !category.trim().isEmpty()) {
+            clubs = clubs.stream()
+                .filter(club -> club.getCategories() != null && 
+                    club.getCategories().stream()
+                        .anyMatch(cat -> cat.toLowerCase().contains(category.toLowerCase())))
+                .collect(java.util.stream.Collectors.toList());
+        }
+        
+        // Filter by search term if provided
+        if (search != null && !search.trim().isEmpty()) {
+            String searchTerm = search.toLowerCase();
+            clubs = clubs.stream()
+                .filter(club -> 
+                    (club.getName() != null && club.getName().toLowerCase().contains(searchTerm)) ||
+                    (club.getDescription() != null && club.getDescription().toLowerCase().contains(searchTerm))
+                )
+                .collect(java.util.stream.Collectors.toList());
+        }
+        
+        return ResponseEntity.ok(clubs); 
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<Club> get(@PathVariable String id){
