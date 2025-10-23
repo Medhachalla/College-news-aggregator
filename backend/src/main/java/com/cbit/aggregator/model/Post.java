@@ -17,7 +17,10 @@ public class Post {
     private Instant createdAt = Instant.now();
     private boolean fromScraper = false;
 
-    // getters/setters omitted for brevity (add standard ones)
+    // NEW: original source URL for scraped posts
+    private String sourceUrl;
+
+    // getters/setters
     public String getId(){ return id; }
     public void setId(String id){ this.id = id; }
     public String getTitle(){ return title; }
@@ -34,4 +37,6 @@ public class Post {
     public void setCreatedAt(Instant createdAt){ this.createdAt = createdAt; }
     public boolean isFromScraper(){ return fromScraper; }
     public void setFromScraper(boolean fromScraper){ this.fromScraper = fromScraper; }
+    public String getSourceUrl(){ return sourceUrl; }
+    public void setSourceUrl(String sourceUrl){ this.sourceUrl = sourceUrl; }
 }

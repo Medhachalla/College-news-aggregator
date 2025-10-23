@@ -3,11 +3,11 @@ package com.cbit.aggregator.controller;
 import com.cbit.aggregator.model.User;
 import com.cbit.aggregator.service.UserService;
 import com.cbit.aggregator.service.AuditService;
+import com.cbit.aggregator.service.ValidationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,25 +19,29 @@ public class AuthController {
 
     private final UserService userService;
     private final AuthenticationManager authManager;
-    private final PasswordEncoder encoder;
     private final AuditService audit;
+    private final ValidationService validationService;
 
-    public AuthController(UserService userService, AuthenticationManager authManager, PasswordEncoder encoder, AuditService audit) {
+    public AuthController(UserService userService, AuthenticationManager authManager, AuditService audit, ValidationService validationService) {
         this.userService = userService;
         this.authManager = authManager;
-        this.encoder = encoder;
         this.audit = audit;
+        this.validationService = validationService;
     }
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Map<String,String> body) {
-        String email = body.get("email");
-        String pw = body.get("password");
-        String name = body.getOrDefault("name", email);
-        if (email == null || pw == null) return ResponseEntity.badRequest().body(Map.of("error","email & password required"));
-        User u = userService.register(email, name, pw);
-        audit.log("register", u.getId(), "registered " + email);
-        return ResponseEntity.ok(Map.of("ok", true));
+        try {
+            String email = validationService.validateEmail(body.get("email"));
+            String pw = validationService.validatePassword(body.get("password"));
+            String name = validationService.validateName(body.getOrDefault("name", email));
+            
+            User u = userService.register(email, name, pw);
+            audit.log("register", u.getId(), "registered " + email);
+            return ResponseEntity.ok(Map.of("ok", true));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
     }
 
     @PostMapping("/login")

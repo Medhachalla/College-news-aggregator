@@ -5,15 +5,27 @@ export default function PostCard({ post }) {
         {post.title}
       </h3>
       <p className="text-gray-700 text-sm mb-3">
-        {post.body?.slice(0, 200) ?? ""}...
+        {post.body?.slice(0, 300) ?? ""}{post.body && post.body.length > 300 ? "..." : ""}
       </p>
-      <div className="text-xs text-gray-500">
-        {post.fromScraper
-          ? "📢 Official Announcement"
-          : "🧑‍💻 User Post"}{" "}
-        • {new Date(post.createdAt).toLocaleString()}
+
+      <div className="flex items-center justify-between text-xs text-gray-500">
+        <div>
+          {post.fromScraper ? "📢 Official Announcement" : "🧑‍💻 User Post"}
+          {post.clubId ? (
+            <span> • <a href={`/clubs/${post.clubId}`} className="text-blue-600 hover:underline">Club</a></span>
+          ) : null}
+        </div>
+
+        <div>
+          {post.sourceUrl ? (
+            <a className="text-blue-600 hover:underline" href={post.sourceUrl} target="_blank" rel="noreferrer">
+              View source ↗
+            </a>
+          ) : (
+            <span>{new Date(post.createdAt).toLocaleString()}</span>
+          )}
+        </div>
       </div>
     </article>
   );
 }
-
