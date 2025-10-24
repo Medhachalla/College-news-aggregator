@@ -78,7 +78,7 @@ public class SearchService {
             .filter(alumni -> 
                 (alumni.getName() != null && alumni.getName().toLowerCase().contains(searchTerm)) ||
                 (alumni.getCompany() != null && alumni.getCompany().toLowerCase().contains(searchTerm)) ||
-                (alumni.getDomains() != null && alumni.getDomains().toLowerCase().contains(searchTerm)) ||
+                
                 (alumni.getBio() != null && alumni.getBio().toLowerCase().contains(searchTerm))
             )
             .collect(Collectors.toList());

@@ -1,38 +1,36 @@
-import { Link, useLocation } from "react-router-dom";
+import React from "react";
+import { Link } from "react-router-dom";
 
-export default function NavBar() {
-  const location = useLocation();
-
-  const links = [
-    { to: "/", label: "Home" },
-    { to: "/clubs", label: "Clubs" },
-    { to: "/alumni", label: "Alumni" },
-    { to: "/login", label: "Login" }
-  ];
-
+const Navbar = () => {
   return (
-    <nav className="bg-white shadow-md px-6 py-3">
-      <div className="max-w-6xl mx-auto flex justify-between items-center">
-        <h1 className="text-xl font-bold text-blue-600">
-          CBIT Tribune
-        </h1>
-        <ul className="flex space-x-6">
-          {links.map((link) => (
-            <li key={link.to}>
-              <Link
-                to={link.to}
-                className={`font-medium ${
-                  location.pathname === link.to
-                    ? "text-blue-600 border-b-2 border-blue-600"
-                    : "text-gray-700 hover:text-blue-500"
-                }`}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+    <nav className="bg-gray-900 text-white shadow-md">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 className="text-2xl font-bold tracking-wide">CBIT Tribune</h1>
+        <ul className="flex space-x-6 text-lg">
+          <li>
+            <Link to="/" className="hover:text-blue-400 transition">
+              Home
+            </Link>
+          </li>
+          <li>
+            <Link to="/clubs" className="hover:text-blue-400 transition">
+              Clubs
+            </Link>
+          </li>
+          <li>
+            <Link to="/alumni" className="hover:text-blue-400 transition">
+              Alumni
+            </Link>
+          </li>
+          <li>
+            <Link to="/login" className="hover:text-blue-400 transition">
+              Login
+            </Link>
+          </li>
         </ul>
       </div>
     </nav>
   );
-}
+};
+
+export default Navbar;

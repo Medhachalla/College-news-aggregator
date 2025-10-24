@@ -124,7 +124,7 @@ public class DataSeeder {
                 alumni1.setName("Dr. Sarah Johnson");
                 alumni1.setBatch("2015");
                 alumni1.setCompany("Google");
-                alumni1.setDomains("Machine Learning, AI Research");
+            //    alumni1.setDomains("Machine Learning, AI Research");
                 alumni1.setBio("Senior Research Scientist at Google AI. PhD in Computer Science from Stanford. Published 20+ papers in top-tier conferences.");
                 alumni1.setContact("sarah.johnson@google.com");
                 alumni.save(alumni1);
@@ -133,7 +133,7 @@ public class DataSeeder {
                 alumni2.setName("Rajesh Kumar");
                 alumni2.setBatch("2018");
                 alumni2.setCompany("Microsoft");
-                alumni2.setDomains("Cloud Computing, Azure");
+            //    alumni2.setDomains("Cloud Computing, Azure");
                 alumni2.setBio("Senior Software Engineer at Microsoft Azure. Expert in distributed systems and cloud architecture. Led multiple high-scale projects.");
                 alumni2.setContact("rajesh.kumar@microsoft.com");
                 alumni.save(alumni2);
@@ -142,7 +142,7 @@ public class DataSeeder {
                 alumni3.setName("Priya Sharma");
                 alumni3.setBatch("2017");
                 alumni3.setCompany("Amazon");
-                alumni3.setDomains("Data Science, Analytics");
+            //    alumni3.setDomains("Data Science, Analytics");
                 alumni3.setBio("Principal Data Scientist at Amazon. Specialized in recommendation systems and big data analytics. Mentor to junior data scientists.");
                 alumni3.setContact("priya.sharma@amazon.com");
                 alumni.save(alumni3);
@@ -151,7 +151,7 @@ public class DataSeeder {
                 alumni4.setName("Amit Patel");
                 alumni4.setBatch("2016");
                 alumni4.setCompany("Netflix");
-                alumni4.setDomains("Backend Engineering, Streaming");
+            //    alumni4.setDomains("Backend Engineering, Streaming");
                 alumni4.setBio("Staff Software Engineer at Netflix. Expert in microservices architecture and real-time streaming systems. Contributed to Netflix's global infrastructure.");
                 alumni4.setContact("amit.patel@netflix.com");
                 alumni.save(alumni4);
@@ -160,7 +160,7 @@ public class DataSeeder {
                 alumni5.setName("Dr. Neha Gupta");
                 alumni5.setBatch("2014");
                 alumni5.setCompany("Tesla");
-                alumni5.setDomains("Autonomous Vehicles, Computer Vision");
+            //    alumni5.setDomains("Autonomous Vehicles, Computer Vision");
                 alumni5.setBio("Senior Autopilot Engineer at Tesla. PhD in Robotics. Leading research in autonomous vehicle perception systems.");
                 alumni5.setContact("neha.gupta@tesla.com");
                 alumni.save(alumni5);
@@ -169,7 +169,7 @@ public class DataSeeder {
                 alumni6.setName("Vikram Singh");
                 alumni6.setBatch("2019");
                 alumni6.setCompany("Uber");
-                alumni6.setDomains("Mobile Development, iOS/Android");
+            //    alumni6.setDomains("Mobile Development, iOS/Android");
                 alumni6.setBio("Senior Mobile Engineer at Uber. Expert in iOS and Android development. Led the development of Uber's driver app.");
                 alumni6.setContact("vikram.singh@uber.com");
                 alumni.save(alumni6);
@@ -178,7 +178,7 @@ public class DataSeeder {
                 alumni7.setName("Dr. Ananya Reddy");
                 alumni7.setBatch("2013");
                 alumni7.setCompany("Meta (Facebook)");
-                alumni7.setDomains("Virtual Reality, AR/VR");
+            //    alumni7.setDomains("Virtual Reality, AR/VR");
                 alumni7.setBio("Research Scientist at Meta Reality Labs. PhD in Computer Graphics. Working on next-generation VR and AR technologies.");
                 alumni7.setContact("ananya.reddy@meta.com");
                 alumni.save(alumni7);
@@ -187,7 +187,7 @@ public class DataSeeder {
                 alumni8.setName("Suresh Kumar");
                 alumni8.setBatch("2020");
                 alumni8.setCompany("Flipkart");
-                alumni8.setDomains("E-commerce, Full Stack Development");
+            //    alumni8.setDomains("E-commerce, Full Stack Development");
                 alumni8.setBio("Senior Software Engineer at Flipkart. Expert in e-commerce platforms and payment systems. Led the development of Flipkart's checkout system.");
                 alumni8.setContact("suresh.kumar@flipkart.com");
                 alumni.save(alumni8);
