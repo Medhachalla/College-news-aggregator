@@ -9,18 +9,18 @@ import java.util.List;
 
 public interface PostRepository extends MongoRepository<Post, String> {
 
-    // find posts for an owner (case-insensitive ownerType)
-    List<Post> findByOwnerTypeIgnoreCaseAndOwnerId(String ownerType, String ownerId);
-
-    // pageable (recommended)
+    // find paginated posts for ownerType + ownerId
     Page<Post> findByOwnerTypeIgnoreCaseAndOwnerId(String ownerType, String ownerId, Pageable pageable);
 
-    // convenience: find by ownerId alone
+    // fallback: find posts by ownerId (non-paginated)
     List<Post> findByOwnerId(String ownerId);
 
-    // feed: all posts sorted by createdAt desc
+    // find posts that have any of the provided tags (tags are expected to be normalized case)
+    Page<Post> findByTagsIn(List<String> tags, Pageable pageable);
+
+    // combined owner + tags
+    Page<Post> findByOwnerTypeIgnoreCaseAndOwnerIdAndTagsIn(String ownerType, String ownerId, List<String> tags, Pageable pageable);
+
+    // global feed ordered by createdAt desc (used by some callers)
     Page<Post> findAllByOrderByCreatedAtDesc(Pageable pageable);
-
-    List<Post> findByOwnerTypeAndOwnerId(String ownerType, String ownerId);
-
 }

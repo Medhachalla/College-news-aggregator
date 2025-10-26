@@ -1,32 +1,50 @@
-// src/App.jsx
+// src/App.jsx (or your top-level layout file)
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-
-
-import Register from "./pages/Register";
-import Login from "./pages/Login";  // auth
 import NavBar from "./components/NavBar";
 import Home from "./pages/Home";
 import Clubs from "./pages/Clubs";
-import ClubProfile from "./pages/ClubProfile";   // detail
+import ClubProfile from "./pages/ClubProfile";
 import Alumni from "./pages/Alumni";
-import AlumniProfile from "./pages/AlumniProfile"; // detail
+import AlumniProfile from "./pages/AlumniProfile";
+import Login from "./pages/Login";
+import PostDetail from "./pages/PostDetail";
 
-export default function App(){
+ 
+
+
+export default function App() {
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
+    // full-width background
+    <div className="min-h-screen bg-slate-900 flex flex-col">
       <NavBar />
-      <div className="container mx-auto p-4">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/clubs" element={<Clubs />} />                     {/* list */}
-          <Route path="/clubs/:ownerId" element={<ClubProfile />} />     {/* profile */}
-          <Route path="/alumni" element={<Alumni />} />                  {/* list */}
-          <Route path="/alumni/:ownerId" element={<AlumniProfile />} />  {/* profile */}
-          {/* any other routes */}
-        </Routes>
+
+      {/* Layout: sidebar (optional) + main content */}
+      <div className="flex flex-1">
+        {/* If you have a left sidebar, keep it here with fixed width.
+              If not, remove this block or set it to hidden on small screens. */}
+        <aside className="hidden md:block w-20 lg:w-56 bg-slate-800">
+          {/* optional small sidebar icons or nav */}
+        </aside>
+
+        {/* Main content takes remaining width and is scrollable */}
+        <main className="flex-1 overflow-auto">
+          {/* Use an inner padding container; adjust max-w to taste.
+                For full-bleed feed use w-full; to cap width use max-w-6xl mx-auto */}
+          <div className="w-full md:max-w-6xl lg:max-w-7xl mx-auto p-6">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/clubs" element={<Clubs />} />
+              <Route path="/clubs/:ownerId" element={<ClubProfile />} />
+              <Route path="/alumni" element={<Alumni />} />
+              <Route path="/alumni/:ownerId" element={<AlumniProfile />} />
+              <Route path="/post/:postId" element={<PostDetail />} />
+              
+              {/* other routes */}
+            </Routes>
+          </div>
+        </main>
       </div>
     </div>
   );
