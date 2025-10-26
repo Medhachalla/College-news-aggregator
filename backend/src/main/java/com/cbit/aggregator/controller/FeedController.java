@@ -1,39 +1,43 @@
 package com.cbit.aggregator.controller;
 
 import com.cbit.aggregator.model.Post;
-import com.cbit.aggregator.model.User;
-import com.cbit.aggregator.repository.UserRepository;
-import com.cbit.aggregator.service.PostService;
+import com.cbit.aggregator.repository.PostRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
-import java.util.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/feed")
 public class FeedController {
-    private final PostService postService;
-    private final UserRepository userRepo;
 
-    public FeedController(PostService postService, UserRepository userRepo){
-        this.postService = postService; this.userRepo = userRepo;
+    private final PostRepository postRepository;
+
+    public FeedController(PostRepository postRepository) {
+        this.postRepository = postRepository;
     }
 
+    // Return the latest feed (all posts regardless of owner)
     @GetMapping
-    public ResponseEntity<List<Post>> feed(Principal principal){
-        User me = userRepo.findByEmail(principal.getName()).orElse(null);
-        if (me == null) return ResponseEntity.ok(List.of());
-        var merged = new LinkedHashMap<String, Post>();
+    public ResponseEntity<List<Post>> feed() {
+        List<Post> posts = postRepository.findAll();
+        return ResponseEntity.ok(posts);
+    }
 
-        var followed = new ArrayList<>(me.getFollowedClubIds()==null ? List.of() : me.getFollowedClubIds());
-        if (!followed.isEmpty()) postService.byClubs(followed).forEach(p -> merged.put(p.getId(), p));
+    // Optional filter by ownerType (e.g., CLUB or ALUMNI)
+    @GetMapping(params = "ownerType")
+    public ResponseEntity<List<Post>> feedByOwnerType(@RequestParam String ownerType) {
+        List<Post> posts = postRepository.findByOwnerType(ownerType.toUpperCase());
+        return ResponseEntity.ok(posts);
+    }
 
-        var interests = new ArrayList<>(me.getInterests()==null ? List.of() : me.getInterests());
-        if (!interests.isEmpty()) postService.byTags(interests).forEach(p -> merged.put(p.getId(), p));
-
-        if (merged.isEmpty()) postService.recent().forEach(p -> merged.put(p.getId(), p));
-        return ResponseEntity.ok(new ArrayList<>(merged.values()));
+    // Optional filter by both ownerType and ownerId
+    @GetMapping(params = {"ownerType", "ownerId"})
+    public ResponseEntity<List<Post>> feedByOwner(
+            @RequestParam String ownerType,
+            @RequestParam String ownerId
+    ) {
+        List<Post> posts = postRepository.findByOwnerTypeAndOwnerId(ownerType.toUpperCase(), ownerId);
+        return ResponseEntity.ok(posts);
     }
 }
-

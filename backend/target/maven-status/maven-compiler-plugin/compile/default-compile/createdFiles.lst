@@ -2,6 +2,7 @@ com/cbit/aggregator/exception/CustomExceptions$AuthenticationException.class
 com/cbit/aggregator/repository/ResetTokenRepository.class
 com/cbit/aggregator/controller/ClubController.class
 com/cbit/aggregator/model/Post.class
+com/cbit/aggregator/service/FeedService.class
 com/cbit/aggregator/config/SecurityConfig.class
 com/cbit/aggregator/model/AuditLog.class
 com/cbit/aggregator/service/ClubService.class
@@ -10,11 +11,13 @@ com/cbit/aggregator/config/SecurityHeadersConfig.class
 com/cbit/aggregator/exception/CustomExceptions$ResourceNotFoundException.class
 com/cbit/aggregator/repository/PostRepository.class
 com/cbit/aggregator/controller/FeedController.class
+com/cbit/aggregator/security/CustomUserDetailsService.class
 com/cbit/aggregator/repository/AlumniRepository.class
 com/cbit/aggregator/controller/AlumniController.class
 com/cbit/aggregator/service/PostService.class
 com/cbit/aggregator/controller/AuthController.class
 com/cbit/aggregator/exception/CustomExceptions.class
+com/cbit/aggregator/config/WebCorsConfig.class
 com/cbit/aggregator/service/SearchService.class
 com/cbit/aggregator/controller/AdminController.class
 com/cbit/aggregator/service/AuditService.class
@@ -31,7 +34,6 @@ com/cbit/aggregator/service/SearchService$SearchResults.class
 com/cbit/aggregator/exception/CustomExceptions$UnauthorizedActionException.class
 com/cbit/aggregator/model/AlumniProfile.class
 com/cbit/aggregator/config/DataSeeder.class
-com/cbit/aggregator/service/CustomUserDetailsService.class
 com/cbit/aggregator/model/User.class
 com/cbit/aggregator/service/ValidationService.class
 com/cbit/aggregator/exception/CustomExceptions$ValidationException.class

@@ -4,20 +4,27 @@ import com.cbit.aggregator.model.Post;
 import com.cbit.aggregator.repository.PostRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
 public class PostService {
-    private final PostRepository repo;
+    private final PostRepository postrepo;
 
-    public PostService(PostRepository repo){ this.repo = repo; }
+    public PostService(PostRepository postrepo) {
+        this.postrepo = postrepo;
+    }
 
-    public Post create(Post p){ return repo.save(p); }
 
-    public List<Post> recent(){ return repo.findTop50ByOrderByCreatedAtDesc(); }
 
-    public List<Post> byClubs(List<String> clubIds){ return repo.findByClubIdInOrderByCreatedAtDesc(clubIds); }
+    public List<Post> getPostsForOwner(String ownerType, String ownerId) {
+        if (ownerType == null || ownerId == null) return Collections.emptyList();
+        return postrepo.findByOwnerTypeAndOwnerId(ownerType, ownerId);
+    }
 
-    public List<Post> byTags(List<String> tags){ return repo.findByTagsInOrderByCreatedAtDesc(tags); }
+
+
+    public Post savePost(Post p) {
+        return postrepo.save(p);
+    }
 }
-

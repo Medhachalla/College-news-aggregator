@@ -1,69 +1,28 @@
+// src/pages/Alumni.jsx
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
-const Alumni = () => {
-  const [alumniList, setAlumniList] = useState([]);
-
+export default function Alumni(){
+  const [alumni, setAlumni] = useState([]);
   useEffect(() => {
-    fetch("http://localhost:8080/api/alumni")
-      .then((res) => res.json())
-      .then((data) => setAlumniList(data))
-      .catch((err) => console.error("Error fetching alumni:", err));
+    fetch("/api/alumni")
+      .then(r => r.json())
+      .then(setAlumni)
+      .catch(e => console.error("failed to load alumni", e));
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
-      {/* Top Section */}
-      <div className="max-w-7xl mx-auto px-6 py-10">
-        <h2 className="text-3xl font-bold mb-6 border-b border-gray-700 pb-2">
-          Alumni Network
-        </h2>
-
-        {/* Add Alumni Button */}
-        <button className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-md mb-8 transition">
-          Add Alumni
-        </button>
-
-        {/* Alumni Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {alumniList.map((alumni) => (
-            <div
-              key={alumni.id}
-              className="bg-gray-900 p-6 rounded-2xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 border border-gray-800"
-            >
-              <div className="flex flex-col h-full">
-                <div>
-                  <h3 className="text-xl font-semibold text-blue-400 mb-1">
-                    {alumni.name}{" "}
-                    <span className="text-gray-400 text-sm">
-                      ({alumni.batch || "N/A"})
-                    </span>
-                  </h3>
-                  <p className="text-gray-300 mb-2">
-                    {alumni.company}{" "}
-                    {alumni.domains && `| ${alumni.domains.join(", ")}`}
-                  </p>
-                  <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                    {alumni.bio}
-                  </p>
-                </div>
-
-                <div className="mt-auto">
-                  {alumni.contact && (
-                    <a
-                      href={`tel:${alumni.contact}`}
-                      className="text-blue-400 hover:underline text-sm"
-                    >
-                      {alumni.contact}
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+    <div>
+      <h1 className="text-2xl mb-4">Alumni Network</h1>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {alumni.map(a => (
+          <div key={a._id || a.id} className="bg-gray-800 p-4 rounded shadow">
+            <h2 className="font-bold">{a.name} {a.batch ? `(${a.batch})` : ""}</h2>
+            <p className="text-sm text-gray-300">{a.company || a.domain}</p>
+            <Link className="text-blue-400 mt-2 inline-block" to={`/alumni/${a._id || a.id}`}>View profile</Link>
+          </div>
+        ))}
       </div>
     </div>
   );
-};
-
-export default Alumni;
+}

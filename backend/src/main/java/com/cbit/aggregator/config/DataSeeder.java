@@ -24,99 +24,7 @@ public class DataSeeder {
             PasswordEncoder passwordEncoder // ensure a PasswordEncoder bean exists in your security config
     ) {
         return args -> {
-            // USERS
-            if (users.count() == 0) {
-                User admin = new User();
-                admin.setEmail("admin@cbit.edu");
-                admin.setName("Admin");
-                admin.setPasswordHash(passwordEncoder.encode("adminpass"));
-                admin.setRoles(Set.of(Role.ADMIN, Role.CONTRIBUTOR));
-                users.save(admin);
 
-                User bob = new User();
-                bob.setEmail("bob@cbit.edu");
-                bob.setName("Bob Contributor");
-                bob.setPasswordHash(passwordEncoder.encode("contrib123"));
-                bob.setRoles(Set.of(Role.USER, Role.CONTRIBUTOR));
-                users.save(bob);
-            }
-
-            // CLUBS
-            if (clubs.count() == 0) {
-                // Technical Clubs
-                Club robotics = new Club();
-                robotics.setName("Robotics Club");
-                robotics.setDescription("Building robots and automation systems. We participate in national competitions and build innovative projects.");
-                robotics.setCoreMembers(List.of("bob@cbit.edu", "alice@cbit.edu"));
-                robotics.setCategories(List.of("tech","robotics","engineering"));
-                clubs.save(robotics);
-
-                Club coding = new Club();
-                coding.setName("Coding Club");
-                coding.setDescription("Programming, algorithms, and software development. We organize hackathons and coding competitions.");
-                coding.setCoreMembers(List.of("charlie@cbit.edu", "diana@cbit.edu"));
-                coding.setCategories(List.of("tech","programming","software"));
-                clubs.save(coding);
-
-                Club ai = new Club();
-                ai.setName("AI & ML Club");
-                ai.setDescription("Artificial Intelligence and Machine Learning research and projects.");
-                ai.setCoreMembers(List.of("eve@cbit.edu", "frank@cbit.edu"));
-                ai.setCategories(List.of("tech","ai","machine-learning"));
-                clubs.save(ai);
-
-                // Cultural Clubs
-                Club drama = new Club();
-                drama.setName("Drama Club");
-                drama.setDescription("Theater, acting, and performing arts. We stage plays and cultural events.");
-                drama.setCoreMembers(List.of("grace@cbit.edu", "henry@cbit.edu"));
-                drama.setCategories(List.of("arts","culture","performing"));
-                clubs.save(drama);
-
-                Club music = new Club();
-                music.setName("Music Club");
-                music.setDescription("Musical performances, bands, and cultural events.");
-                music.setCoreMembers(List.of("iris@cbit.edu", "jack@cbit.edu"));
-                music.setCategories(List.of("arts","music","culture"));
-                clubs.save(music);
-
-                Club photography = new Club();
-                photography.setName("Photography Club");
-                photography.setDescription("Photography, videography, and visual arts.");
-                photography.setCoreMembers(List.of("kate@cbit.edu", "leo@cbit.edu"));
-                photography.setCategories(List.of("arts","photography","visual"));
-                clubs.save(photography);
-
-                // Sports Clubs
-                Club cricket = new Club();
-                cricket.setName("Cricket Club");
-                cricket.setDescription("Cricket team and tournaments. We participate in inter-college competitions.");
-                cricket.setCoreMembers(List.of("mike@cbit.edu", "nina@cbit.edu"));
-                cricket.setCategories(List.of("sports","cricket","athletics"));
-                clubs.save(cricket);
-
-                Club football = new Club();
-                football.setName("Football Club");
-                football.setDescription("Football team and matches. Regular practice sessions and tournaments.");
-                football.setCoreMembers(List.of("oscar@cbit.edu", "penny@cbit.edu"));
-                football.setCategories(List.of("sports","football","athletics"));
-                clubs.save(football);
-
-                // Academic Clubs
-                Club debate = new Club();
-                debate.setName("Debate Society");
-                debate.setDescription("Debating, public speaking, and critical thinking. We participate in national debate competitions.");
-                debate.setCoreMembers(List.of("quinn@cbit.edu", "rachel@cbit.edu"));
-                debate.setCategories(List.of("academic","debate","public-speaking"));
-                clubs.save(debate);
-
-                Club quiz = new Club();
-                quiz.setName("Quiz Club");
-                quiz.setDescription("Quiz competitions, trivia, and knowledge sharing.");
-                quiz.setCoreMembers(List.of("sam@cbit.edu", "tina@cbit.edu"));
-                quiz.setCategories(List.of("academic","quiz","knowledge"));
-                clubs.save(quiz);
-            }
 
             // ALUMNI PROFILES
             if (alumni.count() == 0) {
@@ -200,14 +108,14 @@ public class DataSeeder {
                 welcome.setTitle("Welcome to CBIT Tribune");
                 welcome.setBody("This is a sample post created by the seeder. Welcome to our news aggregator platform!");
                 welcome.setFromScraper(false);
-                welcome.setAuthorUserId("admin@cbit.edu");
+                welcome.setOwnerId("admin@cbit.edu");
                 posts.save(welcome);
 
                 Post roboticsPost = new Post();
                 roboticsPost.setTitle("Robotics Club Workshop - Arduino Basics");
                 roboticsPost.setBody("Join us for an exciting Arduino workshop this Saturday. Learn the basics of microcontrollers and build your first robot!");
                 roboticsPost.setFromScraper(false);
-                roboticsPost.setAuthorUserId("bob@cbit.edu");
+                roboticsPost.setOwnerId("bob@cbit.edu");
                 roboticsPost.setTags(List.of("workshop", "arduino", "robotics"));
                 posts.save(roboticsPost);
 
@@ -215,7 +123,7 @@ public class DataSeeder {
                 codingPost.setTitle("Coding Club Hackathon 2024");
                 codingPost.setBody("Annual coding hackathon is here! 24-hour coding competition with amazing prizes. Register now!");
                 codingPost.setFromScraper(false);
-                codingPost.setAuthorUserId("charlie@cbit.edu");
+                codingPost.setOwnerId("charlie@cbit.edu");
                 codingPost.setTags(List.of("hackathon", "coding", "competition"));
                 posts.save(codingPost);
 
@@ -223,7 +131,7 @@ public class DataSeeder {
                 dramaPost.setTitle("Drama Club Auditions - Shakespeare's Hamlet");
                 dramaPost.setBody("Auditions for our upcoming production of Hamlet are open. All students welcome to try out!");
                 dramaPost.setFromScraper(false);
-                dramaPost.setAuthorUserId("grace@cbit.edu");
+                dramaPost.setOwnerId("grace@cbit.edu");
                 dramaPost.setTags(List.of("auditions", "drama", "shakespeare"));
                 posts.save(dramaPost);
 

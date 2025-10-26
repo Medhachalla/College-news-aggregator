@@ -1,38 +1,28 @@
 package com.cbit.aggregator.service;
 
 import com.cbit.aggregator.model.User;
-import com.cbit.aggregator.model.Role;
 import com.cbit.aggregator.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
 import java.util.Set;
 
 @Service
 public class UserService {
-    private final UserRepository userRepo;
-    private final PasswordEncoder encoder;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepo, PasswordEncoder encoder) {
-        this.userRepo = userRepo;
-        this.encoder = encoder;
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public User register(String email, String name, String rawPassword) {
-        if (userRepo.findByEmail(email).isPresent()) throw new IllegalArgumentException("email exists");
-        User u = new User();
-        u.setEmail(email);
-        u.setName(name);
-        u.setPasswordHash(encoder.encode(rawPassword));
-        u.setRoles(Set.of(Role.USER));
-        return userRepo.save(u);
+    public User register(String name, String email, String password) {
+        if (userRepository.existsByEmail(email)) {
+            throw new IllegalArgumentException("Email already exists");
+        }
+        String encoded = passwordEncoder.encode(password);
+        User user = new User(name, email, encoded, Set.of("ROLE_USER"));
+        return userRepository.save(user);
     }
-
-    public Optional<User> findByEmail(String email){
-        return userRepo.findByEmail(email);
-    }
-
-    public User save(User u){ return userRepo.save(u); }
 }
-
