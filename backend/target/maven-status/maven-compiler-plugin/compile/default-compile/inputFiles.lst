@@ -2,6 +2,7 @@
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/exception/CustomExceptions.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/Application.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/AlumniController.java
+/home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/dto/AuthResponse.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/model/ResetToken.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/ClubService.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/model/Club.java
@@ -35,3 +36,4 @@
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/repository/ResetTokenRepository.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/model/VerificationRequest.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/AuditService.java
+/home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/dto/AuthRequest.java

@@ -5,6 +5,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 @Document("users")
@@ -13,18 +14,25 @@ public class User {
     private String id;
     private String name;
     private String email;
-
     private String password;
-    private Set<String> roles;
+    private Set<String> roles = new HashSet<>();
 
     public User() {
+        this.roles.add("USER");
     }
 
-    public User(String name, String email, String encoded, Set<String> roles) {
+    public User(String id,String name, String email, String password, Set<String> roles) {
+        this.id=id;
         this.name = name;
         this.email = email;
         this.password = password;
-        this.roles = roles;
+        if(roles == null || roles.isEmpty()){
+            this.roles.add("USER");
+        }
+        else{
+            this.roles = roles;
+        }
+
 
     }
 
@@ -66,9 +74,34 @@ public class User {
         return roles;
     }
 
-    public void setRoles(Set<String> roles) {
-        this.roles = roles;
+    public void setRoles(Set<String> roles){
+        this.roles= (roles== null)? new HashSet<>() : roles;
+        if (this.roles.isEmpty()) this.roles.add("USER");
     }
+
+    // for convinience
+    public void addRole(String role) {
+        if (role != null) this.roles.add(role);
+    }
+
+    public void removeRole(String role) {
+        if (role != null) this.roles.remove(role);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof User)) return false;
+        User user = (User) o;
+        return Objects.equals(getId(), user.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId());
+    }
+
+
 }
     
     

@@ -20,6 +20,7 @@ com/cbit/aggregator/exception/CustomExceptions.class
 com/cbit/aggregator/config/WebCorsConfig.class
 com/cbit/aggregator/service/SearchService.class
 com/cbit/aggregator/controller/AdminController.class
+com/cbit/aggregator/dto/AuthResponse.class
 com/cbit/aggregator/service/AuditService.class
 com/cbit/aggregator/service/ScraperService.class
 com/cbit/aggregator/exception/CustomExceptions$RateLimitExceededException.class
@@ -35,6 +36,7 @@ com/cbit/aggregator/exception/CustomExceptions$UnauthorizedActionException.class
 com/cbit/aggregator/model/AlumniProfile.class
 com/cbit/aggregator/config/DataSeeder.class
 com/cbit/aggregator/model/User.class
+com/cbit/aggregator/dto/AuthRequest.class
 com/cbit/aggregator/service/ValidationService.class
 com/cbit/aggregator/exception/CustomExceptions$ValidationException.class
 com/cbit/aggregator/model/Role.class

@@ -1,6 +1,8 @@
 // src/App.jsx
 import React from "react";
 import { Routes, Route } from "react-router-dom";
+import Register from "./pages/Register";
+import Login from "./pages/Login";  // auth
 import NavBar from "./components/NavBar";
 import Home from "./pages/Home";
 import Clubs from "./pages/Clubs";
@@ -15,6 +17,8 @@ export default function App(){
       <div className="container mx-auto p-4">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/clubs" element={<Clubs />} />                     {/* list */}
           <Route path="/clubs/:Id" element={<ClubProfile />} />     {/* profile */}
           <Route path="/alumni" element={<Alumni />} />                  {/* list */}
