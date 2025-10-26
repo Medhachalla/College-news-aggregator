@@ -1,108 +1,78 @@
+// src/pages/AlumniProfile.jsx
 import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import PostCard from "../components/PostCard";
 
-export default function AlumniProfile() {
-  // route should be /alumni/:id
-  const { id } = useParams();
-  const [profile, setProfile] = useState(null);
+export default function AlumniProfile(){
+  const { ownerId } = useParams(); // route: /alumni/:ownerId
+  const [alumni, setAlumni] = useState(null);
   const [posts, setPosts] = useState([]);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!id) return;
-
-    setError(null);
+    if(!ownerId) return;
     setLoadingProfile(true);
-    setLoadingPosts(true);
-
-    // load alumni profile
-    fetch(`/api/alumni/${encodeURIComponent(id)}`)
-      .then((r) => {
-        if (!r.ok) {
-          if (r.status === 404) return Promise.resolve(null);
-          return Promise.reject(`Profile fetch failed: ${r.status}`);
-        }
-        return r.json();
+    fetch(`/api/alumni/${encodeURIComponent(ownerId)}`)
+      .then(res => {
+        if (!res.ok) throw new Error(`Profile fetch failed: ${res.status}`);
+        return res.json();
       })
-      .then((data) => setProfile(data))
-      .catch((err) => {
-        console.error("Alumni profile load error:", err);
-        setError("Failed to load alumni profile");
+      .then(data => setAlumni(data))
+      .catch(err => {
+        console.error("Error loading alumni profile:", err);
+        setError(err.message);
       })
       .finally(() => setLoadingProfile(false));
+  }, [ownerId]);
 
-    // load posts: try controller endpoint then fallback
-    fetch(`/api/alumni/${encodeURIComponent(id)}/posts`)
-      .then((r) => {
-        if (r.ok) return r.json();
-        console.warn(`/api/alumni/${id}/posts returned ${r.status}, falling back`);
-        return fetch(
-          `/api/posts?ownerType=ALUMNI&ownerId=${encodeURIComponent(id)}`
-        ).then((r2) => {
-          if (!r2.ok) throw `Posts fetch failed: ${r2.status}`;
-          return r2.json();
-        });
+  useEffect(() => {
+    if(!ownerId) return;
+    setLoadingPosts(true);
+    const url = `/api/posts?ownerType=ALUMNI&ownerId=${encodeURIComponent(ownerId)}`;
+    fetch(url)
+      .then(res => {
+        if (!res.ok) {
+          if (res.status === 404) return [];
+          throw new Error(`Posts fetch failed: ${res.status}`);
+        }
+        return res.json();
       })
-      .then((data) => {
-        if (!data) setPosts([]);
-        else if (Array.isArray(data)) setPosts(data);
-        else if (Array.isArray(data.posts)) setPosts(data.posts);
-        else setPosts([]);
-      })
-      .catch((err) => {
-        console.error("Alumni posts load error:", err);
-        setError((e) => (e ? e + " / posts error" : "Failed to load posts"));
-        setPosts([]);
+      .then(data => setPosts(Array.isArray(data) ? data : []))
+      .catch(err => {
+        console.error("Error loading alumni posts:", err);
+        setError(err.message);
       })
       .finally(() => setLoadingPosts(false));
-  }, [id]);
+  }, [ownerId]);
+
+  if (loadingProfile) return <div>Loading alumni profile...</div>;
+  if (error) return <div style={{color:'red'}}>Error: {error}</div>;
+  if (!alumni) return <div>Alumni not found.</div>;
 
   return (
-    <div className="max-w-4xl mx-auto p-4">
-      <nav className="mb-4">
-        <Link to="/">Home</Link> · <Link to="/clubs">Clubs</Link> ·{" "}
-        <Link to="/alumni">Alumni</Link>
-      </nav>
+    <div className="container mx-auto p-4">
+      <div className="bg-white rounded shadow p-4 mb-4">
+        <h1 className="text-2xl font-bold">{alumni.name}</h1>
+        {alumni.bio && <p className="text-sm text-gray-700">{alumni.bio}</p>}
+        <div className="mt-2 text-gray-500 text-sm">
+          <div>Batch: {alumni.batch || "—"}</div>
+          <div>Company: {alumni.company || "—"}</div>
+         
+        </div>
+      </div>
 
-      {loadingProfile ? (
-        <p>Loading profile…</p>
-      ) : profile ? (
-        <header className="mb-4">
-          <h1 className="text-2xl font-bold">
-            {profile.name} {profile.batch ? `(${profile.batch})` : ""}
-          </h1>
-          {profile.company && <p className="text-sm text-gray-600">{profile.company}</p>}
-          {profile.description && <p className="mt-2">{profile.description}</p>}
-        </header>
-      ) : (
-        <p>No alumni found.</p>
-      )}
-
-      <section>
-        <h2 className="text-xl font-semibold mb-2">Posts</h2>
-
+      <div className="mb-4">
+        <h2 className="text-xl font-semibold">Posts</h2>
         {loadingPosts ? (
-          <p>Loading posts…</p>
+          <div>Loading posts...</div>
         ) : posts.length === 0 ? (
-          <p>No posts found.</p>
+          <div>No posts yet.</div>
         ) : (
-          <div className="grid gap-4">
-            {posts.map((p) => (
-              <article key={p._id ?? p.id ?? p.title} className="p-4 border rounded">
-                <h3 className="font-semibold">{p.title}</h3>
-                <p className="mt-2">{p.body}</p>
-                {p.createdAt && (
-                  <div className="text-xs text-gray-500 mt-2">{p.createdAt}</div>
-                )}
-              </article>
-            ))}
-          </div>
+          posts.map(p => <PostCard key={p.id || p._id} {...p} />)
         )}
-      </section>
-
-      {error && <div className="mt-4 text-red-600">Error: {error}</div>}
+      </div>
     </div>
   );
 }

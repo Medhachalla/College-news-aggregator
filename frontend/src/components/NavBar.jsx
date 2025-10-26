@@ -33,10 +33,10 @@ export default function NavBar() {
           CBIT Tribune
         </Link>
 
-        <div className="flex gap-4 text-sm font-medium text-gray-600">
+        <div className="flex gap-10 text-sm font-medium text-gray-600">
           <Link to="/clubs" className="hover:text-blue-600">Clubs</Link>
           <Link to="/alumni" className="hover:text-blue-600">Alumni</Link>
-          <Link to="/feed" className="hover:text-blue-600">Feed</Link>
+          <Link to="/" className="hover:text-blue-600">Home</Link>
         </div>
       </div>
 

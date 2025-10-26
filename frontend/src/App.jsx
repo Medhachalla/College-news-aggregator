@@ -1,6 +1,8 @@
 // src/App.jsx
 import React from "react";
 import { Routes, Route } from "react-router-dom";
+
+
 import Register from "./pages/Register";
 import Login from "./pages/Login";  // auth
 import NavBar from "./components/NavBar";
@@ -20,9 +22,9 @@ export default function App(){
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/clubs" element={<Clubs />} />                     {/* list */}
-          <Route path="/clubs/:Id" element={<ClubProfile />} />     {/* profile */}
+          <Route path="/clubs/:ownerId" element={<ClubProfile />} />     {/* profile */}
           <Route path="/alumni" element={<Alumni />} />                  {/* list */}
-          <Route path="/alumni/:Id" element={<AlumniProfile />} />  {/* profile */}
+          <Route path="/alumni/:ownerId" element={<AlumniProfile />} />  {/* profile */}
           {/* any other routes */}
         </Routes>
       </div>

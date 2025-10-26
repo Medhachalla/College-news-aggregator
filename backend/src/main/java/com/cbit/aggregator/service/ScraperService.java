@@ -1,13 +1,10 @@
 package com.cbit.aggregator.service;
 
 import com.cbit.aggregator.model.Post;
-import com.cbit.aggregator.model.Club;
-import com.cbit.aggregator.repository.PostRepository;
 import com.cbit.aggregator.repository.ClubRepository;
+import com.cbit.aggregator.repository.PostRepository;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-import org.jsoup.nodes.Element;
-import org.jsoup.select.Elements;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;

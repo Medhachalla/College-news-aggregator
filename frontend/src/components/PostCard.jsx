@@ -1,19 +1,21 @@
+// src/components/PostCard.jsx
 import React from "react";
 
-export default function PostCard({ post }) {
+export default function PostCard({ post }){
   const created = post.createdAt ? new Date(post.createdAt).toLocaleString() : "";
   return (
-    <article className="bg-white/5 p-4 rounded-md shadow-md mb-4">
-      <div className="flex items-center justify-between mb-2">
-        <div className="text-sm text-gray-300">
-          <strong>{post.title}</strong>
+    <div className="bg-white border rounded p-4 mb-3">
+      <div className="flex justify-between items-start">
+        <div>
+          <h3 className="font-bold text-lg">{post.title || "Untitled"}</h3>
+          <div className="text-sm text-gray-600">{created}</div>
         </div>
-        <div className="text-xs text-gray-400">{created}</div>
       </div>
-      <p className="text-gray-200">{post.body}</p>
-      <div className="mt-3 text-xs text-gray-400">
-        {post.ownerType} • {post.ownerId}
+      <p className="mt-2 text-gray-800">{post.body || post.text || ""}</p>
+
+      <div className="mt-3 text-xs text-gray-500">
+        Owner: {post.ownerType || post.owner} • OwnerId: {post.ownerId}
       </div>
-    </article>
+    </div>
   );
 }

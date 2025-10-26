@@ -1,27 +1,38 @@
-// src/pages/Alumni.jsx
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-export default function Alumni(){
-  const [alumni, setAlumni] = useState([]);
+export default function Alumni() {
+  const [list, setList] = useState([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
+    setLoading(true);
     fetch("/api/alumni")
-      .then(r => r.json())
-      .then(setAlumni)
-      .catch(e => console.error("failed to load alumni", e));
+      .then(r => r.ok ? r.json() : Promise.reject(r))
+      .then(data => setList(data || []))
+      .catch(err => { console.error("alumni fetch failed", err); setList([]); })
+      .finally(()=>setLoading(false));
   }, []);
+  if (loading) return <div className="p-6">Loading alumni...</div>;
+  if (!list.length) return <div className="p-6">No alumni found</div>;
 
   return (
-    <div>
-      <h1 className="text-2xl mb-4">Alumni Network</h1>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {alumni.map(a => (
-          <div key={a._id || a.id} className="bg-gray-800 p-4 rounded shadow">
-            <h2 className="font-bold">{a.name} {a.batch ? `(${a.batch})` : ""}</h2>
-            <p className="text-sm text-gray-300">{a.company || a.domain}</p>
-            <Link className="text-blue-400 mt-2 inline-block" to={`/alumni/${a._id || a.id}`}>View profile</Link>
-          </div>
-        ))}
+    <div className="max-w-4xl mx-auto p-6">
+      <h1 className="text-2xl font-semibold mb-4">Alumni</h1>
+      <div className="grid grid-cols-1 gap-4">
+        {list.map(a => {
+          const id = a.id || a._id || a.email || a.name;
+          return (
+            <Link key={a._id || id} to={`/alumni/${encodeURIComponent(id)}`} className="block p-4 bg-white rounded shadow">
+              <div className="flex justify-between items-center">
+                <div>
+                  <div className="font-semibold">{a.name || id}</div>
+                  <div className="text-sm text-gray-500">{a.batch ? `Batch ${a.batch}` : a.company}</div>
+                </div>
+                <div className="text-sm text-blue-600">View</div>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

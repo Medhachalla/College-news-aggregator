@@ -3,9 +3,9 @@ package com.cbit.aggregator.service;
 import com.cbit.aggregator.model.Post;
 import com.cbit.aggregator.model.Club;
 import com.cbit.aggregator.model.AlumniProfile;
-import com.cbit.aggregator.repository.PostRepository;
 import com.cbit.aggregator.repository.ClubRepository;
 import com.cbit.aggregator.repository.AlumniRepository;
+import com.cbit.aggregator.repository.PostRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

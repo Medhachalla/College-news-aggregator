@@ -2,62 +2,76 @@ package com.cbit.aggregator.controller;
 
 import com.cbit.aggregator.model.Post;
 import com.cbit.aggregator.repository.PostRepository;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Instant;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/posts")
 public class PostController {
 
-    private final PostRepository postRepository;
-    private final Logger log = LoggerFactory.getLogger(PostController.class);
+    private final PostRepository postRepo;
 
-    public PostController(PostRepository postRepository) {
-        this.postRepository = postRepository;
+    public PostController(PostRepository postRepo) {
+        this.postRepo = postRepo;
     }
 
-    // GET /api/posts
-    // optional params: ownerType, ownerId, page, size
+    /**
+     * GET /api/posts
+     * Optional query params:
+     *  - ownerType (e.g. CLUB or ALUMNI)
+     *  - ownerId
+     *  - page (default 0)
+     *  - size (default 20)
+     *
+     * Examples:
+     *  /api/posts                      -> paginated global feed
+     *  /api/posts?ownerType=CLUB&ownerId=CLUB_x -> posts for that club
+     */
     @GetMapping
     public ResponseEntity<List<Post>> listPosts(
-            @RequestParam(required = false) String ownerType,
-            @RequestParam(required = false) String ownerId,
-            @RequestParam(required = false, defaultValue = "0") int page,
-            @RequestParam(required = false, defaultValue = "50") int size
+            @RequestParam(value = "ownerType", required = false) String ownerType,
+            @RequestParam(value = "ownerId", required = false) String ownerId,
+            @RequestParam(value = "page", required = false, defaultValue = "0") int page,
+            @RequestParam(value = "size", required = false, defaultValue = "20") int size
     ) {
-        // if both ownerType and ownerId present -> filter by both
+        // pagination + sort: newest first
+        PageRequest pageable = PageRequest.of(Math.max(0, page), Math.max(1, size), Sort.by(Sort.Direction.DESC, "createdAt"));
+
         if (ownerType != null && ownerId != null) {
-            List<Post> posts = postRepository.findByOwnerTypeAndOwnerId(ownerType.toUpperCase(), ownerId);
-            return ResponseEntity.ok(posts);
+            Page<Post> p = postRepo.findByOwnerTypeIgnoreCaseAndOwnerId(ownerType, ownerId, pageable);
+            return ResponseEntity.ok(p.getContent());
+        } else if (ownerId != null) {
+            // fallback if caller only provides ownerId
+            List<Post> list = postRepo.findByOwnerId(ownerId);
+            return ResponseEntity.ok(list);
+        } else {
+            Page<Post> p = postRepo.findAllByOrderByCreatedAtDesc(pageable);
+            return ResponseEntity.ok(p.getContent());
         }
-
-        // if only ownerId present -> filter by ownerId
-        if (ownerId != null) {
-            List<Post> posts = postRepository.findByOwnerId(ownerId);
-            return ResponseEntity.ok(posts);
-        }
-
-        // if only ownerType present -> filter by ownerType
-        if (ownerType != null) {
-            List<Post> posts = postRepository.findByOwnerType(ownerType.toUpperCase());
-            return ResponseEntity.ok(posts);
-        }
-
-        // otherwise return paged / all posts (paged for safety)
-        List<Post> posts = postRepository.findAll(PageRequest.of(Math.max(0, page), Math.max(1, size))).getContent();
-        return ResponseEntity.ok(posts);
     }
 
-    // GET /api/posts/{id}
     @GetMapping("/{id}")
-    public ResponseEntity<Post> getById(@PathVariable String id) {
-        return postRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<Post> getPost(@PathVariable String id) {
+        return postRepo.findById(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ResponseEntity<Post> createPost(@RequestBody Post post) {
+        if (post.getCreatedAt() == null) post.setCreatedAt(Instant.now());
+        Post saved = postRepo.save(post);
+        return ResponseEntity.ok(saved);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deletePost(@PathVariable String id) {
+        if (!postRepo.existsById(id)) return ResponseEntity.notFound().build();
+        postRepo.deleteById(id);
+        return ResponseEntity.ok().build();
     }
 }
