@@ -41,6 +41,7 @@ export default function App() {
               <Route path="/alumni/:ownerId" element={<AlumniProfile />} />
               <Route path="/post/:postId" element={<PostDetail />} />
               
+              
               {/* other routes */}
             </Routes>
           </div>
