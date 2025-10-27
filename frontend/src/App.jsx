@@ -9,7 +9,10 @@ import Alumni from "./pages/Alumni";
 import AlumniProfile from "./pages/AlumniProfile";
 import Login from "./pages/Login";
 import PostDetail from "./pages/PostDetail";
-
+import Register from "./pages/Register";  
+import CreatePost from "./pages/CreatePost";
+import Following from "./pages/Following";
+import FollowButton from "./components/FollowButton";
  
 
 
@@ -40,7 +43,10 @@ export default function App() {
               <Route path="/alumni" element={<Alumni />} />
               <Route path="/alumni/:ownerId" element={<AlumniProfile />} />
               <Route path="/post/:postId" element={<PostDetail />} />
-              
+              <Route path="/register" element={<Register />} />
+              <Route path="/create-post" element={<CreatePost />} />
+              <Route path="/following" element={<Following />} />"
+              <Route path="/follow" element={<FollowButton />} />
               
               {/* other routes */}
             </Routes>

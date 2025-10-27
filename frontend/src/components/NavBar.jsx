@@ -68,8 +68,15 @@ export default function NavBar() {
         ) : (
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-700">
-              👋 {user.name || user.email}
+              Hey {user.name || user.email}
             </span>
+            <Link
+  to="/following"
+  className="text-sm bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600"
+>
+  Following
+</Link>
+
             <button
               onClick={handleLogout}
               className="text-sm bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"

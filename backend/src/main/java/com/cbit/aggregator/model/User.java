@@ -16,6 +16,8 @@ public class User {
     private String email;
     private String password;
     private Set<String> roles = new HashSet<>();
+    private Set<String> followedClubIds= new HashSet<>();
+    private Set<String> followedAlumniIds= new HashSet<>();
 
     public User() {
         this.roles.add("USER");
@@ -100,6 +102,24 @@ public class User {
     public int hashCode() {
         return Objects.hash(getId());
     }
+
+
+    public Set<String> getFollowedClubIds() {
+        return followedClubIds;
+    }
+
+    public void setFollowedClubIds(Set<String> followedClubIds) {
+        this.followedClubIds = followedClubIds;
+    }
+
+    public Set<String> getFollowedAlumniIds() {
+        return followedAlumniIds;
+    }
+
+    public void setFollowedAlumniIds(Set<String> followedAlumniIds) {
+        this.followedAlumniIds = followedAlumniIds;
+    }
+    
 
 
 }

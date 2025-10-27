@@ -9,6 +9,7 @@
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/repository/UserRepository.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/PostService.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/repository/PostRepository.java
+/home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/CsrfController.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/model/AuditLog.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/PostController.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/FeedController.java
@@ -24,12 +25,14 @@
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/security/CustomUserDetailsService.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/ClubController.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/ScraperService.java
+/home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/FollowService.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/model/AlumniProfile.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/AuthController.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/repository/AuditLogRepository.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/AdminController.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/ValidationService.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/config/SecurityConfig.java
+/home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/FollowController.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/config/WebCorsConfig.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/UserService.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/SearchService.java
@@ -37,3 +40,4 @@
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/model/VerificationRequest.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/service/AuditService.java
 /home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/dto/AuthRequest.java
+/home/medhachalla/CBIT-Tribune/backend/src/main/java/com/cbit/aggregator/controller/UserController.java

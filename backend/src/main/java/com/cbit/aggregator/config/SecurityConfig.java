@@ -38,6 +38,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 // public auth endpoints
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/follow/**").authenticated()
 
                 // example admin-only endpoints
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
@@ -48,12 +49,16 @@ public class SecurityConfig {
                 // public GET endpoints (read-only)
                 .requestMatchers(HttpMethod.GET, "/api/posts/**", "/api/clubs/**", "/api/alumni/**").permitAll()
 
+                // follow/unfollow endpoints (must be authenticated)
+                .requestMatchers("/api/user/**").authenticated()
+
                 // any other /api/** require authentication
                 .requestMatchers("/api/**").authenticated()
 
                 // allow everything else (frontend static assets, etc.)
                 .anyRequest().permitAll()
         );
+
 
         return http.build();
     }

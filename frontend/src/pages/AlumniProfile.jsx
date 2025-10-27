@@ -1,7 +1,10 @@
 // src/pages/AlumniProfile.jsx
 import React, { useEffect, useState } from "react";
-import { data,useParams } from "react-router-dom";
+
+import { Link, useParams } from "react-router-dom";
 import PostCard from "../components/PostCard";
+import { canCreatePost } from "/src/lib/auth";
+import FollowButton from "/src/components/FollowButton";
 
 export default function AlumniProfile() {
   const { ownerId } = useParams(); // route: /alumni/:ownerId
@@ -11,41 +14,29 @@ export default function AlumniProfile() {
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState(null);
 
+  const userMongoId = "68feadc4351c4a2da5ef56bf";
+
   useEffect(() => {
-    if (!ownerId) return;
-    setLoading(true);
-    setErr(null);
+    async function fetchData() {
+      try {
+        const alumRes = await fetch(`/api/alumni/${ownerId}`);
+        const alumData = await alumRes.json();
+        setAlumni(alumData);
 
-    fetch(`/api/alumni/${ownerId}`)
-      .then(r => {
-       if (!r.ok) throw new Error(`Alumni not found (${r.status})`);
-        return r.json();
-      })
-      .then(data => {
-        console.log("Alumni data:", data); // Log the alumni data
-        setAlumni(data);
-        return data;
-      })
-      .catch(e => {
-        console.error("Error fetching alumni:", e);
-        setErr("Alumni not found");
-      });
-
-    fetch(`/api/posts?ownerType=ALUMNI&ownerId=${encodeURIComponent(ownerId)}`)
-      .then(r => {
-        if (!r.ok) throw new Error(`Failed to fetch posts (${r.status})`);
-        return r.json();
-      })
-      .then(data => {
-        console.log("Posts data:", data); // Log the posts data
-        setPosts(data);
-        return data;
-      })
-      .catch(e => {
-        console.error("Error fetching posts:", e);
-      })
-      .finally(() => setLoading(false));
+        const postRes = await fetch(`/api/posts?ownerType=ALUMNI&ownerId=${ownerId}`);
+        const postData = await postRes.json();
+        setPosts(postData);
+      } catch (err) {
+        console.error("Error fetching alumni profile:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchData();
   }, [ownerId]);
+
+  if (loading) return <p className="text-center mt-10">Loading...</p>;
+  if (!alumni) return <p className="text-center mt-10">Profile not found</p>;
 
   return (
     <div className="w-full max-w-6xl mx-auto p-4 md:p-6">
@@ -66,7 +57,25 @@ export default function AlumniProfile() {
                 <p className="mt-3 text-slate-600 dark:text-slate-300">{alumni.bio || alumni.description}</p>
               </div>
             </div>
+            {/* 🟢 Follow Button */}
+            <div className="mt-4">
+              <FollowButton ownerType="ALUMNI" ownerId={ownerId} />
+            </div>
           </div>
+          
+            {/* 🟠 Create Post (visible only for Admin/Contributor) */}
+            {canCreatePost() && (
+              <div className="mb-4 text-right">
+                <Link
+                  to={`/create-post?ownerType=ALUMNI&ownerId=${encodeURIComponent(ownerId)}`}
+                  className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                >
+                  + Create Post for {alumni.name || "this Alumni"}
+                </Link>
+              </div>
+            )}
+
+
 
           <section>
             <h2 className="text-xl text-white font-semibold mb-4">Posts</h2>
