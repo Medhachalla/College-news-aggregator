@@ -1,118 +1,128 @@
+// src/pages/CreatePost.jsx
 import React, { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import API, { initCsrf } from "/src/services/api";
-import { getUser, hasRole } from "/src/lib/auth";
+import { useNavigate } from "react-router-dom";
 
 export default function CreatePost() {
-  const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const ownerType = params.get("ownerType") || "";
-  const ownerId = params.get("ownerId") || "";
-
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [tags, setTags] = useState("");
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const user = getUser();
+  const navigate = useNavigate();
 
-  // 🛡 RBAC Check: only ADMIN or CONTRIBUTOR can access this page
-  if (!user || (!hasRole("ADMIN") && !hasRole("CONTRIBUTOR"))) {
-    return (
-      <div className="p-6 text-center text-red-600">
-        Access denied — only Admins or Contributors can create posts.
-      </div>
-    );
+  // read logged-in user from localStorage (dev / simple auth)
+  const stored = localStorage.getItem("user");
+  const user = stored ? JSON.parse(stored) : null;
+
+  function parseTags(s) {
+    return s
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((t) => t.toLowerCase());
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
+
+    // basic validation
+    if (!title || !body) {
+      setError("Title and body are required.");
+      return;
+    }
+
+    // Build post payload
+    const payload = {
+      title,
+      body,
+      tags: parseTags(tags),
+    };
+
+    // If user exists and has contributor role, attach ownerType/ownerId
+    // NOTE: your user object shape might differ; adapt below fields
+    // Common shapes we've used earlier:
+    //  user.roles = ["USER","CONTRIBUTOR"]
+    //  user.ownerType = "ALUMNI" | "CLUB"
+    //  user.ownerId = "ALUM_2020_0003" | "CLUB_xxx"
+    if (user && Array.isArray(user.roles) && user.roles.includes("CONTRIBUTOR")) {
+      // try to use explicit owner fields
+      if (user.ownerType && user.ownerId) {
+        payload.ownerType = user.ownerType;
+        payload.ownerId = user.ownerId;
+      } else if (user.appOwnerType && user.appOwnerId) {
+        // some variants use different keys
+        payload.ownerType = user.appOwnerType;
+        payload.ownerId = user.appOwnerId;
+      } else {
+        // As last resort use "id" if your frontend earlier stored the alumni/club id there
+        if (user.id && user.ownerType) {
+          payload.ownerId = user.id;
+          payload.ownerType = user.ownerType;
+        }
+      }
+    }
+
     setLoading(true);
 
     try {
-      await initCsrf(); // ensure CSRF token before POST
-      const payload = {
-        title,
-        body,
-        tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
-        ownerType,
-        ownerId,
-        fromScraper: false,
-      };
+      const res = await fetch("/api/posts", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-      const res = await API.post("/posts", payload);
-      if (!res || !res.data) throw new Error("No response from server");
+      const text = await res.text();
+      let data;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch (err) {
+        data = null;
+      }
 
-      alert("✅ Post created successfully!");
-
-      // redirect back to the relevant profile page
-      if (ownerType === "CLUB")
-        navigate(`/clubs/${encodeURIComponent(ownerId)}`);
-      else if (ownerType === "ALUMNI")
-        navigate(`/alumni/${encodeURIComponent(ownerId)}`);
-      else navigate("/");
+      if (res.ok) {
+        // created
+        navigate("/"); // or wherever you want to go after posting
+      } else {
+        // server returned error: show message if available
+        const msg = (data && data.error) || data || `Request failed with status ${res.status}`;
+        setError(msg);
+      }
     } catch (err) {
-      console.error("Error creating post:", err);
-      setError(err.response?.data?.message || err.message || "Failed to create post");
+      console.error("Create post error", err);
+      setError("Network or server error");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="container mx-auto p-4 max-w-lg">
-      <h1 className="text-2xl font-bold mb-4">Create New Post</h1>
+    <div className="p-8 max-w-3xl mx-auto">
+      <h2 className="text-2xl mb-4">Create New Post</h2>
 
-      {ownerType && ownerId && (
-        <div className="mb-3 text-gray-600 text-sm">
-          Posting under: <b>{ownerType}</b> → <code>{ownerId}</code>
-        </div>
-      )}
+      <form onSubmit={handleSubmit}>
+        <label className="block mb-2">Title</label>
+        <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full p-2 mb-4" />
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium">Title</label>
-          <input
-            required
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="border rounded w-full p-2"
-            placeholder="Enter post title"
-          />
-        </div>
+        <label className="block mb-2">Body</label>
+        <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={8} className="w-full p-2 mb-4" />
+
+        <label className="block mb-2">Tags (comma separated)</label>
+        <input value={tags} onChange={(e) => setTags(e.target.value)} className="w-full p-2 mb-4" />
 
         <div>
-          <label className="block text-sm font-medium">Body</label>
-          <textarea
-            required
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
-            className="border rounded w-full p-2 h-32"
-            placeholder="Write your post content..."
-          />
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading ? "Creating..." : "Create Post"}
+          </button>
         </div>
 
-        <div>
-          <label className="block text-sm font-medium">Tags (comma separated)</label>
-          <input
-            value={tags}
-            onChange={(e) => setTags(e.target.value)}
-            className="border rounded w-full p-2"
-            placeholder="e.g. tech, robotics, ai"
-          />
+        {error && <div style={{ color: "salmon", marginTop: 12 }}>{error}</div>}
+
+        <div style={{ marginTop: 12, color: "#999", fontSize: 13 }}>
+          <strong>Debug:</strong> your user: <pre style={{display:"inline"}}>{JSON.stringify(user)}</pre>
         </div>
-
-        {error && <div className="text-red-600 text-sm">{error}</div>}
-
-        <button
-          disabled={loading}
-          type="submit"
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-        >
-          {loading ? "Posting..." : "Create Post"}
-        </button>
       </form>
     </div>
   );

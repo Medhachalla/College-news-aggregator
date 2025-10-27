@@ -47,6 +47,7 @@ export default function FollowButton({
     try {
       const res = await fetch(`/api/follow${query}`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ownerType, ownerId }),
       });
