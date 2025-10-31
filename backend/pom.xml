@@ -108,7 +108,7 @@
                     <release>${maven.compiler.release}</release>
                     <source>21</source>
                     <target>21</target>
-                    <compilerArgs>--enable-preview</compilerArgs>
+                    
                 </configuration>
             </plugin>
         </plugins>

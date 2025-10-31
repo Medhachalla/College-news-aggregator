@@ -1,4 +1,4 @@
-package com.cbit.aggregator.config; // <- change this if your package is different
+package com.cbit.aggregator.config;
 
 import com.cbit.aggregator.security.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
@@ -28,38 +28,29 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        // Basic dev-friendly security: permit auth endpoints, protect admin/post write etc.
-        http
-                .csrf(csrf -> csrf.disable())                    // disabled for API testing (enable in prod)
-                .userDetailsService(userDetailsService)          // register your custom UserDetailsService
-                .httpBasic(Customizer.withDefaults())            // enable HTTP Basic (useful for curl testing)
-        ;
+
+        http.csrf(csrf -> csrf.disable());
+        http.cors(Customizer.withDefaults());
+        http.userDetailsService(userDetailsService);
+        http.httpBasic(Customizer.withDefaults());
 
         http.authorizeHttpRequests(auth -> auth
-                // public auth endpoints
-                .requestMatchers("/api/auth/**").permitAll()
-                .requestMatchers("/api/follow/**").authenticated()
 
-                // example admin-only endpoints
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+            .requestMatchers("/api/auth/**").permitAll()
+            .requestMatchers("/api/user/**").permitAll()
+            .requestMatchers("/api/follow/**").permitAll()
 
-                // only CONTRIBUTOR or ADMIN can create posts
-                .requestMatchers(HttpMethod.POST, "/api/posts").hasAnyRole("CONTRIBUTOR", "ADMIN")
+            // ✅ allow posting without Spring Session (we validate in controller)
+            .requestMatchers(HttpMethod.POST, "/api/posts").permitAll()
 
-                // public GET endpoints (read-only)
-                .requestMatchers(HttpMethod.GET, "/api/posts/**", "/api/clubs/**", "/api/alumni/**").permitAll()
+            // public reads
+            .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
 
-                // follow/unfollow endpoints (must be authenticated)
-                .requestMatchers("/api/user/**").authenticated()
-
-                // any other /api/** require authentication
-                .requestMatchers("/api/**").authenticated()
-
-                // allow everything else (frontend static assets, etc.)
-                .anyRequest().permitAll()
+            // fallback
+            .anyRequest().permitAll()
         );
-
 
         return http.build();
     }
 }
+

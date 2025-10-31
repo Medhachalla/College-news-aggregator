@@ -11,7 +11,6 @@ export default function CreatePost() {
 
   const navigate = useNavigate();
 
-  // read logged-in user from localStorage (dev / simple auth)
   const stored = localStorage.getItem("user");
   const user = stored ? JSON.parse(stored) : null;
 
@@ -27,42 +26,28 @@ export default function CreatePost() {
     e.preventDefault();
     setError(null);
 
-    // basic validation
+    if (!user) {
+      setError("You must be logged in to post.");
+      return;
+    }
+
     if (!title || !body) {
       setError("Title and body are required.");
       return;
     }
 
-    // Build post payload
+    // ✅ Assign post owner info
     const payload = {
       title,
       body,
       tags: parseTags(tags),
+      ownerId: user.email,
+      ownerType: user.roles.includes("ADMIN")
+        ? "ADMIN"
+        : user.roles.includes("CONTRIBUTOR")
+        ? "CONTRIBUTOR"
+        : "USER",
     };
-
-    // If user exists and has contributor role, attach ownerType/ownerId
-    // NOTE: your user object shape might differ; adapt below fields
-    // Common shapes we've used earlier:
-    //  user.roles = ["USER","CONTRIBUTOR"]
-    //  user.ownerType = "ALUMNI" | "CLUB"
-    //  user.ownerId = "ALUM_2020_0003" | "CLUB_xxx"
-    if (user && Array.isArray(user.roles) && user.roles.includes("CONTRIBUTOR")) {
-      // try to use explicit owner fields
-      if (user.ownerType && user.ownerId) {
-        payload.ownerType = user.ownerType;
-        payload.ownerId = user.ownerId;
-      } else if (user.appOwnerType && user.appOwnerId) {
-        // some variants use different keys
-        payload.ownerType = user.appOwnerType;
-        payload.ownerId = user.appOwnerId;
-      } else {
-        // As last resort use "id" if your frontend earlier stored the alumni/club id there
-        if (user.id && user.ownerType) {
-          payload.ownerId = user.id;
-          payload.ownerType = user.ownerType;
-        }
-      }
-    }
 
     setLoading(true);
 
@@ -74,21 +59,12 @@ export default function CreatePost() {
         body: JSON.stringify(payload),
       });
 
-      const text = await res.text();
-      let data;
-      try {
-        data = text ? JSON.parse(text) : null;
-      } catch (err) {
-        data = null;
-      }
+      const txt = await res.text();
 
       if (res.ok) {
-        // created
-        navigate("/"); // or wherever you want to go after posting
+        navigate("/");
       } else {
-        // server returned error: show message if available
-        const msg = (data && data.error) || data || `Request failed with status ${res.status}`;
-        setError(msg);
+        setError(txt || `Request failed: ${res.status}`);
       }
     } catch (err) {
       console.error("Create post error", err);
@@ -104,24 +80,36 @@ export default function CreatePost() {
 
       <form onSubmit={handleSubmit}>
         <label className="block mb-2">Title</label>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full p-2 mb-4" />
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          className="w-full p-2 mb-4"
+        />
 
         <label className="block mb-2">Body</label>
-        <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={8} className="w-full p-2 mb-4" />
+        <textarea
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+          rows={8}
+          className="w-full p-2 mb-4"
+        />
 
         <label className="block mb-2">Tags (comma separated)</label>
-        <input value={tags} onChange={(e) => setTags(e.target.value)} className="w-full p-2 mb-4" />
+        <input
+          value={tags}
+          onChange={(e) => setTags(e.target.value)}
+          className="w-full p-2 mb-4"
+        />
 
-        <div>
-          <button type="submit" className="btn-primary" disabled={loading}>
-            {loading ? "Creating..." : "Create Post"}
-          </button>
-        </div>
+        <button type="submit" className="btn-primary" disabled={loading}>
+          {loading ? "Creating..." : "Create Post"}
+        </button>
 
         {error && <div style={{ color: "salmon", marginTop: 12 }}>{error}</div>}
 
         <div style={{ marginTop: 12, color: "#999", fontSize: 13 }}>
-          <strong>Debug:</strong> your user: <pre style={{display:"inline"}}>{JSON.stringify(user)}</pre>
+          <strong>Debug:</strong> user =
+          <pre style={{ display: "inline" }}> {JSON.stringify(user)} </pre>
         </div>
       </form>
     </div>
