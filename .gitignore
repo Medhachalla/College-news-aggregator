@@ -1,0 +1,134 @@
+# ===========================================
+# Java / Maven (Backend)
+# ===========================================
+# Maven build output
+backend/target/
+backend/*.jar
+backend/*.war
+backend/*.ear
+
+# Compiled class files
+*.class
+*.classpath
+*.project
+*.settings/
+
+# Maven logs
+backend/*.log
+backend/mvn-debug.log
+backend/mvn-run.log
+
+# Eclipse
+backend/.classpath
+backend/.project
+backend/.settings/
+
+# IntelliJ IDEA
+backend/.idea/
+backend/*.iml
+backend/*.iws
+backend/*.ipr
+
+# ===========================================
+# Node.js / Frontend
+# ===========================================
+# Dependencies
+frontend/node_modules/
+frontend/package-lock.json.backup
+
+# Build output
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/lerna-debug.log*
+
+# Environment variables
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ===========================================
+# IDE / Editor
+# ===========================================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===========================================
+# OS Files
+# ===========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ===========================================
+# Docker
+# ===========================================
+.dockerignore
+
+# ===========================================
+# Temporary / Backup Files
+# ===========================================
+*.tmp
+*.bak
+*.backup
+backend/tmp-backups/
+backend/tmp/
+frontend/tmp/
+
+# ===========================================
+# Logs (General)
+# ===========================================
+*.log
+logs/
+*.log.*
+
+# ===========================================
+# Environment / Config (Sensitive)
+# ===========================================
+.env
+.env.local
+.env.*.local
+*.env
+secrets/
+*.pem
+*.key
+*.cert
+
+# ===========================================
+# Testing
+# ===========================================
+coverage/
+.nyc_output/
+*.coverage
+*.lcov
+
+# ===========================================
+# Other
+# ===========================================
+.cache/
+.temp/
+tmp/
