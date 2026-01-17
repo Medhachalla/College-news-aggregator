@@ -6,6 +6,13 @@ services:
       - "27017:27017"
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
 
   backend:
     build: ./backend
@@ -16,16 +23,29 @@ services:
       - MONGODB_URI=mongodb://mongodb:27017/cbitnews
       - APP_SEED=false
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
 
-  # optional frontend service if you want to build and serve the frontend via docker
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://localhost:8080/api
     container_name: cbit_frontend
     ports:
-      - "5173:80"
+      - "5173:5173"
     depends_on:
       - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
 
 volumes:
   mongo_data:
